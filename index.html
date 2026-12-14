@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kompleksowy Quiz - Geografia Ekonomiczna</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --correct-bg: #dcfce7;
+            --correct-border: #22c55e;
+            --correct-text: #14532d;
+            --wrong-bg: #fee2e2;
+            --wrong-border: #ef4444;
+            --wrong-text: #7f1d1d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card);
+            max-width: 760px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            padding: 32px;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .menu-header h1 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .menu-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .quiz-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px 20px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-card:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+
+        .quiz-card.mix-card {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            margin-top: 8px;
+        }
+
+        .quiz-card-info h3 {
+            font-size: 1.05rem;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .quiz-card-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .quiz-badge {
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+            margin-left: 12px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+
+        .header h2 {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .stats {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px 18px;
+            text-align: left;
+            font-size: 0.98rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            line-height: 1.4;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-text);
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: var(--wrong-text);
+        }
+
+        .controls {
+            margin-top: 26px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text);
+            margin-right: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .result-screen {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .result-screen h2 {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+        }
+
+        .score-circle {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 18px 0;
+        }
+
+        .result-desc {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            font-size: 1.05rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- EKRAN MENU -->
+<div class="container" id="menu-box">
+    <div class="menu-header">
+        <h1>Geografia Ekonomiczna – Baza Quizów</h1>
+        <p>Cały materiał podzielony na 4 pełne zestawy (80 pytań) + tryb mieszany</p>
+    </div>
+    <div class="quiz-grid">
+        <button class="quiz-card" onclick="startQuiz(0)">
+            <div class="quiz-card-info">
+                <h3>Część 1: Podstawy geografii i przestrzeń</h3>
+                <p>Działy geografii, podejścia badawcze, funkcje, kierunki, rodzaje przestrzeni, ekumena, czynniki Smitha.</p>
+            </div>
+            <span class="quiz-badge">20 pytań</span>
+        </button>
+
+        <button class="quiz-card" onclick="startQuiz(1)">
+            <div class="quiz-card-info">
+                <h3>Część 2: Regiony, NUTS i antropopresja</h3>
+                <p>Typy regionów, pojęcia przestrzeni (strefa, teren, grunty), struktury regionu, obszar problemowy, antropopresja.</p>
+            </div>
+            <span class="quiz-badge">20 pytań</span>
+        </button>
+
+        <button class="quiz-card" onclick="startQuiz(2)">
+            <div class="quiz-card-info">
+                <h3>Część 3: Zasoby, rozwój i teorie lokalizacji</h3>
+                <p>Klasyfikacja zasobów, rozwój zrównoważony i lokalny, kapitał społeczny, NIMBY, teorie Thünena, Webera, Löscha, Hotellinga.</p>
+            </div>
+            <span class="quiz-badge">20 pytań</span>
+        </button>
+
+        <button class="quiz-card" onclick="startQuiz(3)">
+            <div class="quiz-card-info">
+                <h3>Część 4: Urbanizacja, miasta, wieś i demografia</h3>
+                <p>4 fazy urbanizacji, funkcje miast, modele Burgessa i Hoyta, definicje wsi (OECD, Eurostat, GUS), DEGURBA, depopulacja.</p>
+            </div>
+            <span class="quiz-badge">20 pytań</span>
+        </button>
+
+        <button class="quiz-card mix-card" onclick="startQuiz('mix')">
+            <div class="quiz-card-info">
+                <h3>🎲 Egzamin próbny (Mix ze wszystkich działów)</h3>
+                <p>Losowe 20 pytań wybranych z całej puli 80 zagadnień z notatki.</p>
+            </div>
+            <span class="quiz-badge">Losowe 20</span>
+        </button>
+    </div>
+</div>
+
+<!-- EKRAN QUIZU -->
+<div class="container hidden" id="quiz-box">
+    <div class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goToMenu()">← Menu</button>
+            <h2 id="quiz-title">Część 1</h2>
+        </div>
+        <div class="stats">
+            Pytanie <span id="current-q">1</span>/20 | Wynik: <span id="score">0</span>
+        </div>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+    <div id="question-container">
+        <div class="question-text" id="question-text">Ładowanie...</div>
+        <div class="options-list" id="options-list"></div>
+    </div>
+    <div class="controls">
