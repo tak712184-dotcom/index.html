@@ -1,4 +1,3 @@
-```javascript
 const quizzes = [
   {
     title: "Dział 1: Geografia i Geografia Ekonomiczna",
