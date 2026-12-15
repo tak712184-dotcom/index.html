@@ -3,41 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quiz - Geografia Ekonomiczna</title>
+<title>Quiz do nauki - Geografia Ekonomiczna</title>
 <style>
-:root{--primary:#2563eb;--primary-hover:#1d4ed8;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--ok-bg:#dcfce7;--ok-bd:#22c55e;--ok-tx:#14532d;--no-bg:#fee2e2;--no-bd:#ef4444;--no-tx:#7f1d1d}
+:root{--primary:#2563eb;--primary-hover:#1d4ed8;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--ok-bg:#dcfce7;--ok-bd:#22c55e;--ok-tx:#14532d;--no-bg:#fee2e2;--no-bd:#ef4444;--no-tx:#7f1d1d;--sel-bg:#eff6ff;--sel-bd:#3b82f6}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:var(--bg);color:var(--text);display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px}
-.container{background:var(--card);max-width:740px;width:100%;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.06);padding:28px}
-.menu-header{text-align:center;margin-bottom:24px}
+.container{background:var(--card);max-width:760px;width:100%;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.06);padding:28px}
+.menu-header{text-align:center;margin-bottom:22px}
 .menu-header h1{font-size:1.5rem;color:var(--primary);margin-bottom:6px}
 .menu-header p{color:var(--muted);font-size:.92rem}
-.quiz-grid{display:grid;gap:12px}
-.quiz-card{background:#f8fafc;border:2px solid #e2e8f0;border-radius:12px;padding:16px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.2s}
+.quiz-grid{display:grid;gap:10px}
+.quiz-card{background:#f8fafc;border:2px solid #e2e8f0;border-radius:12px;padding:15px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.2s}
 .quiz-card:hover{border-color:var(--primary);background:#eff6ff}
 .quiz-card.mix-card{background:#eff6ff;border-color:#bfdbfe;margin-top:6px}
-.quiz-card-info h3{font-size:1.02rem;margin-bottom:4px}
-.quiz-card-info p{font-size:.84rem;color:var(--muted);line-height:1.35}
-.quiz-badge{background:var(--primary);color:#fff;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;margin-left:10px}
-.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;gap:10px;flex-wrap:wrap}
+.quiz-card-info h3{font-size:1rem;margin-bottom:3px}
+.quiz-card-info p{font-size:.83rem;color:var(--muted);line-height:1.35}
+.quiz-badge{background:var(--primary);color:#fff;font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap;margin-left:10px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;gap:10px;flex-wrap:wrap}
 .header-left{display:flex;align-items:center;gap:10px}
 .back-btn{background:#f1f5f9;border:none;padding:6px 12px;border-radius:8px;font-size:.85rem;font-weight:600;color:var(--muted);cursor:pointer}
 .back-btn:hover{background:#e2e8f0;color:var(--text)}
 .header h2{font-size:1.05rem;color:var(--primary)}
 .stats{font-size:.88rem;font-weight:600;color:var(--muted)}
-.progress-bar{width:100%;height:8px;background:#e2e8f0;border-radius:999px;margin-bottom:20px;overflow:hidden}
+.progress-bar{width:100%;height:8px;background:#e2e8f0;border-radius:999px;margin-bottom:18px;overflow:hidden}
 .progress-fill{height:100%;background:var(--primary);width:0%;transition:width .3s}
-.question-text{font-size:1.12rem;font-weight:600;margin-bottom:20px;line-height:1.45}
+.multi-hint{display:inline-block;background:#fef3c7;color:#92400e;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:6px;margin-bottom:10px}
+.question-text{font-size:1.12rem;font-weight:600;margin-bottom:18px;line-height:1.45}
 .options-list{display:flex;flex-direction:column;gap:10px}
-.option-btn{background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:14px 16px;text-align:left;font-size:.96rem;color:var(--text);cursor:pointer;transition:.15s;line-height:1.38}
-.option-btn:hover:not(:disabled){border-color:var(--primary);background:#eff6ff}
+.option-btn{background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:14px 16px;text-align:left;font-size:.95rem;color:var(--text);cursor:pointer;transition:.15s;line-height:1.38;display:flex;align-items:center;gap:10px}
+.option-btn:hover:not(:disabled){border-color:var(--primary);background:#f8fafc}
+.option-btn.selected{background:var(--sel-bg);border-color:var(--sel-bd);font-weight:600}
 .option-btn:disabled{cursor:default}
 .option-btn.correct{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-tx);font-weight:600}
 .option-btn.wrong{background:var(--no-bg);border-color:var(--no-bd);color:var(--no-tx)}
-.controls{margin-top:24px;display:flex;justify-content:flex-end}
+.controls{margin-top:22px;display:flex;justify-content:flex-end;gap:10px}
 .btn{background:var(--primary);color:#fff;border:none;padding:12px 22px;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer}
 .btn:hover{background:var(--primary-hover)}
-.btn-secondary{background:#e2e8f0;color:var(--text);margin-right:8px}
+.btn-check{background:#059669}
+.btn-check:hover{background:#047857}
+.btn-secondary{background:#e2e8f0;color:var(--text)}
 .hidden{display:none!important}
 .result-screen{text-align:center;padding:16px 0}
 .score-circle{font-size:2.8rem;font-weight:800;color:var(--primary);margin:16px 0}
@@ -48,50 +52,33 @@ body{background:var(--bg);color:var(--text);display:flex;justify-content:center;
 
 <div class="container" id="menu-box">
   <div class="menu-header">
-    <h1>Geografia Ekonomiczna – Baza Quizów</h1>
-    <p>80 pytań podzielonych na 4 działy + tryb mieszany</p>
+    <h1>Geografia Ekonomiczna – Nauka z Quizów</h1>
+    <p>Kompletny materiał rozbity na wyliczenia (wielokrotny wybór) i definicje</p>
   </div>
-  <div class="quiz-grid">
-    <button class="quiz-card" onclick="startQuiz(0)">
-      <div class="quiz-card-info"><h3>Część 1: Podstawy geografii i przestrzeń</h3><p>Działy, podejścia, funkcje, kierunki, rodzaje przestrzeni, ekumena, czynniki Smitha.</p></div>
-      <span class="quiz-badge">20 pytań</span>
-    </button>
-    <button class="quiz-card" onclick="startQuiz(1)">
-      <div class="quiz-card-info"><h3>Część 2: Regiony, NUTS i antropopresja</h3><p>Typy regionów, pojęcia przestrzeni, struktury regionu, obszar problemowy, antropopresja.</p></div>
-      <span class="quiz-badge">20 pytań</span>
-    </button>
-    <button class="quiz-card" onclick="startQuiz(2)">
-      <div class="quiz-card-info"><h3>Część 3: Zasoby, rozwój i teorie lokalizacji</h3><p>Zasoby, rozwój zrównoważony i lokalny, kapitał społeczny, NIMBY, teorie lokalizacji.</p></div>
-      <span class="quiz-badge">20 pytań</span>
-    </button>
-    <button class="quiz-card" onclick="startQuiz(3)">
-      <div class="quiz-card-info"><h3>Część 4: Urbanizacja, miasta, wieś i demografia</h3><p>Fazy urbanizacji, funkcje miast, modele Burgessa i Hoyta, definicje wsi, DEGURBA, depopulacja.</p></div>
-      <span class="quiz-badge">20 pytań</span>
-    </button>
-    <button class="quiz-card mix-card" onclick="startQuiz('mix')">
-      <div class="quiz-card-info"><h3>🎲 Egzamin próbny (Mix ze wszystkich działów)</h3><p>Losowe 20 pytań z całej puli 80 zagadnień.</p></div>
-      <span class="quiz-badge">Losowe 20</span>
-    </button>
-  </div>
+  <div class="quiz-grid" id="quiz-menu-grid"></div>
 </div>
 
 <div class="container hidden" id="quiz-box">
   <div class="header">
     <div class="header-left">
       <button class="back-btn" onclick="goToMenu()">← Menu</button>
-      <h2 id="quiz-title">Część 1</h2>
+      <h2 id="quiz-title">Dział</h2>
     </div>
-    <div class="stats">Pytanie <span id="current-q">1</span>/20 | Wynik: <span id="score">0</span></div>
+    <div class="stats">Pytanie <span id="current-q">1</span>/<span id="total-q">20</span> | Wynik: <span id="score">0</span></div>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  <div id="multi-badge" class="multi-hint hidden">Pytanie wielokrotnego wyboru – zaznacz wszystkie poprawne i kliknij „Sprawdź”</div>
   <div class="question-text" id="question-text"></div>
   <div class="options-list" id="options-list"></div>
-  <div class="controls"><button class="btn hidden" id="next-btn" onclick="nextQuestion()">Następne pytanie →</button></div>
+  <div class="controls">
+    <button class="btn btn-check hidden" id="check-btn" onclick="checkMultiAnswer()">Sprawdź odpowiedź</button>
+    <button class="btn hidden" id="next-btn" onclick="nextQuestion()">Następne pytanie →</button>
+  </div>
 </div>
 
 <div class="container result-screen hidden" id="result-box">
   <h2>Koniec zestawu!</h2>
-  <div class="score-circle"><span id="final-score">0</span> / 20</div>
+  <div class="score-circle"><span id="final-score">0</span> / <span id="final-total">20</span></div>
   <p class="result-desc" id="result-message"></p>
   <div>
     <button class="btn btn-secondary" onclick="goToMenu()">Wybór działów</button>
@@ -101,88 +88,84 @@ body{background:var(--bg);color:var(--text);display:flex;justify-content:center;
 
 <script src="pytania.js"></script>
 <script>
-let currentQuizMode = 0, currentQuestions = [], currentIndex = 0, score = 0;
-
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
+let currentQuizMode=0,currentQuestions=[],currentIndex=0,score=0;
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function buildMenu(){
+  const g=document.getElementById('quiz-menu-grid');g.innerHTML='';
+  quizzes.forEach((qz,idx)=>{
+    const btn=document.createElement('button');btn.className='quiz-card';btn.onclick=()=>startQuiz(idx);
+    btn.innerHTML=`<div class="quiz-card-info"><h3>${qz.title}</h3><p>${qz.desc}</p></div><span class="quiz-badge">${qz.questions.length} pytań</span>`;
+    g.appendChild(btn);
+  });
+  const mix=document.createElement('button');mix.className='quiz-card mix-card';mix.onclick=()=>startQuiz('mix');
+  mix.innerHTML=`<div class="quiz-card-info"><h3>🎲 Egzamin próbny (Mix ze wszystkich działów)</h3><p>Losowe 20 pytań ze wszystkich ${quizzes.reduce((s,q)=>s+q.questions.length,0)} zagadnień.</p></div><span class="quiz-badge">Losowe 20</span>`;
+  g.appendChild(mix);
 }
-
-function goToMenu() {
-  document.getElementById('quiz-box').classList.add('hidden');
-  document.getElementById('result-box').classList.add('hidden');
-  document.getElementById('menu-box').classList.remove('hidden');
+function goToMenu(){document.getElementById('quiz-box').classList.add('hidden');document.getElementById('result-box').classList.add('hidden');document.getElementById('menu-box').classList.remove('hidden')}
+function startQuiz(m){
+  currentQuizMode=m;currentIndex=0;score=0;
+  if(m==='mix'){currentQuestions=shuffle(quizzes.flatMap(q=>q.questions)).slice(0,20);document.getElementById('quiz-title').textContent="Egzamin próbny (Mix)"}
+  else{currentQuestions=shuffle(quizzes[m].questions);document.getElementById('quiz-title').textContent=quizzes[m].title}
+  document.getElementById('total-q').textContent=currentQuestions.length;
+  document.getElementById('menu-box').classList.add('hidden');document.getElementById('result-box').classList.add('hidden');document.getElementById('quiz-box').classList.remove('hidden');
+  document.getElementById('score').textContent=score;renderQuestion();
 }
-
-function startQuiz(mode) {
-  currentQuizMode = mode;
-  currentIndex = 0;
-  score = 0;
-  if (mode === 'mix') {
-    currentQuestions = shuffle(quizzes.flatMap(q => q.questions)).slice(0, 20);
-    document.getElementById('quiz-title').textContent = "Egzamin próbny (Mix)";
-  } else {
-    currentQuestions = shuffle(quizzes[mode].questions);
-    document.getElementById('quiz-title').textContent = quizzes[mode].title;
-  }
-  document.getElementById('menu-box').classList.add('hidden');
-  document.getElementById('result-box').classList.add('hidden');
-  document.getElementById('quiz-box').classList.remove('hidden');
-  document.getElementById('score').textContent = score;
-  renderQuestion();
-}
-
-function renderQuestion() {
-  const qData = currentQuestions[currentIndex];
-  document.getElementById('current-q').textContent = currentIndex + 1;
-  document.getElementById('progress').style.width = `${(currentIndex / 20) * 100}%`;
-  document.getElementById('question-text').textContent = qData.q;
+function renderQuestion(){
+  const d=currentQuestions[currentIndex],tot=currentQuestions.length,isMulti=d.c.length>1;
+  document.getElementById('current-q').textContent=currentIndex+1;
+  document.getElementById('progress').style.width=`${(currentIndex/tot)*100}%`;
+  document.getElementById('question-text').textContent=d.q;
   document.getElementById('next-btn').classList.add('hidden');
-  const list = document.getElementById('options-list');
-  list.innerHTML = '';
-  const opts = shuffle(qData.o.map((t, i) => ({ text: t, ok: i === 0 })));
-  opts.forEach(opt => {
-    const btn = document.createElement('button');
-    btn.className = 'option-btn';
-    btn.textContent = opt.text;
-    btn.dataset.ok = opt.ok;
-    btn.onclick = () => selectAnswer(btn);
-    list.appendChild(btn);
+  document.getElementById('check-btn').classList.toggle('hidden',!isMulti);
+  document.getElementById('multi-badge').classList.toggle('hidden',!isMulti);
+  const l=document.getElementById('options-list');l.innerHTML='';
+  const allOpts=shuffle([...d.c.map(t=>({text:t,ok:true})),...d.w.map(t=>({text:t,ok:false}))]);
+  allOpts.forEach(o=>{
+    const b=document.createElement('button');b.className='option-btn';
+    b.textContent=(isMulti?"☐ ":"")+o.text;b.dataset.raw=o.text;b.dataset.ok=o.ok;
+    b.onclick=()=>isMulti?toggleMulti(b):selectSingle(b);
+    l.appendChild(b);
   });
 }
-
-function selectAnswer(btn) {
-  document.querySelectorAll('.option-btn').forEach(b => {
-    b.disabled = true;
-    if (b.dataset.ok === 'true') b.classList.add('correct');
-  });
-  if (btn.dataset.ok === 'true') {
-    score++;
-    document.getElementById('score').textContent = score;
-  } else {
-    btn.classList.add('wrong');
-  }
-  const next = document.getElementById('next-btn');
-  next.classList.remove('hidden');
-  next.textContent = currentIndex === 19 ? 'Zobacz wynik' : 'Następne pytanie →';
+function toggleMulti(b){
+  if(b.disabled)return;
+  b.classList.toggle('selected');
+  b.textContent=(b.classList.contains('selected')?"☑ ":"☐ ")+b.dataset.raw;
 }
-
-function nextQuestion() {
+function checkMultiAnswer(){
+  let allGood=true,anySel=false;
+  document.querySelectorAll('.option-btn').forEach(x=>{
+    x.disabled=true;const isOk=x.dataset.ok==='true',isSel=x.classList.contains('selected');
+    if(isSel)anySel=true;
+    if(isOk){x.classList.add('correct');x.textContent="✓ "+x.dataset.raw}
+    else if(isSel){x.classList.add('wrong');x.textContent="✗ "+x.dataset.raw}
+    if(isOk!==isSel)allGood=false;
+  });
+  if(allGood&&anySel){score++;document.getElementById('score').textContent=score}
+  document.getElementById('check-btn').classList.add('hidden');showNextBtn();
+}
+function selectSingle(b){
+  document.querySelectorAll('.option-btn').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('correct')});
+  if(b.dataset.ok==='true'){score++;document.getElementById('score').textContent=score}else{b.classList.add('wrong')}
+  showNextBtn();
+}
+function showNextBtn(){
+  const n=document.getElementById('next-btn');n.classList.remove('hidden');
+  n.textContent=currentIndex===currentQuestions.length-1?'Zobacz wynik':'Następne pytanie →';
+}
+function nextQuestion(){
   currentIndex++;
-  if (currentIndex < 20) renderQuestion();
-  else {
-    document.getElementById('quiz-box').classList.add('hidden');
-    document.getElementById('result-box').classList.remove('hidden');
-    document.getElementById('final-score').textContent = score;
-    const msg = document.getElementById('result-message');
-    msg.textContent = score >= 18 ? "Rewelacja! Dział opanowany perfekcyjnie." : score >= 14 ? "Bardzo dobry wynik!" : score >= 10 ? "Nieźle, warto jeszcze powtórzyć." : "Warto wrócić do notatek i spróbować ponownie.";
+  if(currentIndex<currentQuestions.length)renderQuestion();
+  else{
+    const tot=currentQuestions.length;
+    document.getElementById('quiz-box').classList.add('hidden');document.getElementById('result-box').classList.remove('hidden');
+   document.getElementById('final-score').textContent=score;
+    document.getElementById('final-total').textContent=tot;
+    const pct=(score/tot)*100,m=document.getElementById('result-message');
+    m.textContent=pct>=90?"Perfekcyjnie! Znasz wszystkie wyliczenia i definicje.":pct>=70?"Bardzo dobrze! Powtórz brakujące definicje.":pct>=50?"Nieźle, ale przejdź ten dział jeszcze raz.":"Powtórz ten zestaw – pytania nauczą Cię całego materiału.";
   }
 }
+buildMenu();
 </script>
 </body>
 </html>
-
